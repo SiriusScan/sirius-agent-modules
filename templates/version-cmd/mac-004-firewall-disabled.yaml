@@ -2,7 +2,7 @@ id: MAC-004
 info:
   name: macOS Application Firewall Disabled
   vulnerability_id: CWE-284
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: medium
   description: "Detects macOS systems with the Application Firewall disabled. The firewall controls incoming network connections to applications and services, providing an additional layer of protection against unauthorized access."
@@ -34,3 +34,4 @@ detection:
             "--getglobalstate",
           ]
         regex: "Firewall is disabled"
+        clean_regex: "^Firewall is enabled\\. \\(State = [12]\\)\\s*$"

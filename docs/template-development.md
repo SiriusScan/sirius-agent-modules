@@ -43,6 +43,49 @@ for module-specific `config` fields.
   describe what an operator can do. Add `info.references`, `info.cve`, or
   `info.cwe` when they apply.
 
+## Stating the safe result
+
+A stored finding is marked resolved only when its template runs again and states
+that the safe setting is there. A `regex` that no longer matches is not enough:
+the line may have been removed, and the default can be unsafe. State the safe
+result with an optional `clean_regex` in the step's `config`:
+
+```yaml
+config:
+  path: /etc/example.conf
+  regex: '^\s*AllowGuests\s+yes'
+  clean_regex: '^\s*AllowGuests\s+no\s*$'
+  clean_before: '^\s*\['
+```
+
+- A step is clean when `clean_regex` matches and `regex` does not. Every step
+  that applies to the system must be clean, whatever the `logic`.
+- Match the whole safe statement, from `^` to `$`. A comment, a longer value or
+  an extra line that weakens the statement must not match. When unsure, do not
+  match: a finding that stays open is better than a real one marked resolved.
+- `regex` must accept every spelling of the unsafe value that the program
+  accepts. Otherwise a later safe line can hide an unsafe one.
+- `file_content` tries both patterns line by line. The optional `clean_before`
+  limits `clean_regex` to the lines above its first match. Use it for sections
+  that apply only to some users, and for other values that win if they come first.
+  The SSH templates stop at `Match` and at an earlier setting that is not a safe one.
+- `version_cmd` tries `clean_regex` on the whole standard output, so `^` and `$`
+  mean its start and end. Add `(?m)` only if other output is expected. The
+  command must exit with `exit_code` (0 if not set) and print nothing to standard
+  error.
+- `file_search` and `file_hash` steps are never clean.
+
+These templates have no `clean_regex`, so their findings stay open:
+
+| Template | Reason |
+| --- | --- |
+| `CRED-001`, `CRED-002`, `PERM-001`, `PERM-002`, `PERM-004` | The command prints nothing both when all is well and when it could not look |
+| `CRED-003` | Another entry or file can still hold credentials, and no line says that none does |
+| `NGINX-001`, `DOCKER-001` | They detect installed software, and there is no safe value to find |
+| `SUPPLY-AXIOS-10604` | It prints nothing when it finds nothing, also when folders could not be read |
+| `AXIOS-SUPPLY-CHAIN-2026-001` | It is a `file_search` template |
+| `APACHE-001` | It is a `file_hash` template |
+
 ## Regenerate and validate the manifests
 
 1. Add the file under `templates/` and stage the path with Git. Add an entry

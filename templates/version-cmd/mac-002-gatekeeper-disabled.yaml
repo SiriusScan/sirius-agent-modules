@@ -2,7 +2,7 @@ id: MAC-002
 info:
   name: Gatekeeper Disabled
   vulnerability_id: CVE-2022-42821
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: high
   description: "Detects macOS systems with Gatekeeper disabled. Gatekeeper verifies downloaded applications before they run, protecting against malicious software. CVE-2022-42821 was a notable Gatekeeper bypass vulnerability."
@@ -32,3 +32,4 @@ detection:
       config:
         command: ["spctl", "--status"]
         regex: "assessments disabled"
+        clean_regex: "^assessments enabled\\s*$"

@@ -2,7 +2,7 @@ id: SSH-001
 info:
   name: SSH Root Login Enabled
   vulnerability_id: CWE-250
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: high
   description: "Detects SSH servers configured to allow direct root login. Allowing root login via SSH increases the attack surface by enabling direct access to the most privileged account."
@@ -30,4 +30,6 @@ detection:
       weight: 1.0
       config:
         path: "/etc/ssh/sshd_config"
-        regex: "^\\s*PermitRootLogin\\s+(yes|without-password|prohibit-password)"
+        regex: "(?i)^[\\s=\"]*PermitRootLogin[\\s=\"']+(yes|without-password|prohibit-password)"
+        clean_regex: "(?i)^\\s*PermitRootLogin(\\s+|\\s*=\\s*)(no|\"no\")\\s*(\\s#.*)?$"
+        clean_before: "(?i)^[\\s=\"]*(Match|PermitRootLogin[\\s=\"']+[^\\s=\"'n])"

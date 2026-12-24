@@ -2,7 +2,7 @@ id: SSH-004
 info:
   name: SSH Weak MACs Enabled
   vulnerability_id: CWE-327
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: medium
   description: "Detects SSH servers configured with weak or deprecated Message Authentication Codes (MACs). Weak MACs like MD5 and SHA1 are cryptographically weak and should be replaced with stronger alternatives."
@@ -30,4 +30,6 @@ detection:
       weight: 1.0
       config:
         path: "/etc/ssh/sshd_config"
-        regex: "^\\s*MACs\\s+.*(hmac-md5|hmac-md5-96|hmac-sha1|hmac-sha1-96|umac-64)"
+        regex: "^[\\s=\"]*(?i:MACs)[\\s=\"']+.*(hmac-md5|hmac-md5-96|hmac-sha1|hmac-sha1-96|umac-64)"
+        clean_regex: "^\\s*(?i:MACs)(\\s+|\\s*=\\s*)([a-z0-9][a-z0-9@.,-]*|\"[a-z0-9][a-z0-9@.,-]*\")\\s*(\\s#.*)?$"
+        clean_before: "^[\\s=\"]*(?i:MACs)[\\s=\"']+[-+^]"
