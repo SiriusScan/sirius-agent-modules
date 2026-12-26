@@ -2,7 +2,7 @@ id: SSH-003
 info:
   name: SSH Weak Ciphers Enabled
   vulnerability_id: CWE-327
-  version: "1.1.0"
+  version: "1.0.0"
   author: "Sirius Team"
   severity: medium
   description: "Detects SSH servers configured with weak or deprecated encryption ciphers. Weak ciphers like 3des-cbc, arcfour, and blowfish-cbc are vulnerable to known cryptographic attacks."
@@ -30,6 +30,4 @@ detection:
       weight: 1.0
       config:
         path: "/etc/ssh/sshd_config"
-        regex: "^[\\s=\"]*(?i:Ciphers)[\\s=\"']+.*(3des-cbc|arcfour|arcfour128|arcfour256|blowfish-cbc|cast128-cbc)"
-        clean_regex: "^\\s*(?i:Ciphers)(\\s+|\\s*=\\s*)([a-z0-9][a-z0-9@.,-]*|\"[a-z0-9][a-z0-9@.,-]*\")\\s*(\\s#.*)?$"
-        clean_before: "^[\\s=\"]*(?i:Ciphers)[\\s=\"']+[-+^]"
+        regex: "^\\s*Ciphers\\s+.*(3des-cbc|arcfour|arcfour128|arcfour256|blowfish-cbc|cast128-cbc)"

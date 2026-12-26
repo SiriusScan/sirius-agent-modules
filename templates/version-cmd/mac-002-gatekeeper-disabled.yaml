@@ -30,6 +30,6 @@ detection:
         - darwin
       weight: 1.0
       config:
-        command: ["spctl", "--status"]
+        command: ["/usr/sbin/spctl", "--status"]
         regex: "assessments disabled"
         clean_regex: "^assessments enabled\\s*$"

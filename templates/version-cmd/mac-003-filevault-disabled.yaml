@@ -29,6 +29,6 @@ detection:
         - darwin
       weight: 1.0
       config:
-        command: ["fdesetup", "status"]
+        command: ["/usr/bin/fdesetup", "status"]
         regex: "FileVault is Off"
         clean_regex: "^FileVault is On\\.\\s*$"

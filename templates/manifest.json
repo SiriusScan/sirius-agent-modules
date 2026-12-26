@@ -55,7 +55,7 @@
     },
     "file-content/ssh-001-root-login.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:970d1162094ab2a33e44878c90fed7311cbde4cce6175a85fb2ce97a24564d52",
+      "checksum": "sha256:20ef88a428f65ef6b721e4d0beebb43057f5774573f577535b0a6476b443fb49",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-001",
@@ -64,14 +64,14 @@
         "linux"
       ],
       "severity": "high",
-      "size": 1268,
+      "size": 1292,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-250"
     },
     "file-content/ssh-002-password-auth.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:a1ba8b70c12d97fee52d7c565e585bba0a5e549b67614876c78094146537bc74",
+      "checksum": "sha256:83c3c6e2d4d52ea103646705031d843c214e67a9f1cb3ad4735b98852a288868",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-002",
@@ -80,14 +80,14 @@
         "linux"
       ],
       "severity": "medium",
-      "size": 1274,
+      "size": 1298,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-287"
     },
     "file-content/ssh-003-weak-ciphers.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:7dec55259a1e8c5e865a3e12ddee07367164564cd656fdfced2cbd1bfd619bf6",
+      "checksum": "sha256:dce3e471bc18cb8d3c7c57ef2d4936a486a61c18bcb22517b347d1bfcc8e8773",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-003",
@@ -96,14 +96,14 @@
         "linux"
       ],
       "severity": "medium",
-      "size": 1311,
-      "updated": "2026-12-24T00:00:00Z",
-      "version": "1.1.0",
+      "size": 1113,
+      "updated": "2025-01-25T10:00:00Z",
+      "version": "1.0.0",
       "vulnerability_id": "CWE-327"
     },
     "file-content/ssh-004-weak-macs.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:2777cd2a03124ef97f953901f0247d7be9630f6c745fdc3006a4f25bf2cc8d75",
+      "checksum": "sha256:5bbe449fcc3826b5d0375e47f88a39d86fa3649c9e02b4f8bafc348ddc461936",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-004",
@@ -112,14 +112,14 @@
         "linux"
       ],
       "severity": "medium",
-      "size": 1306,
-      "updated": "2026-12-24T00:00:00Z",
-      "version": "1.1.0",
+      "size": 1114,
+      "updated": "2025-01-25T10:00:00Z",
+      "version": "1.0.0",
       "vulnerability_id": "CWE-327"
     },
     "file-content/ssh-005-empty-passwords.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:d138ee444d73ad341bec8d02bc4459c275d71ecb7d1bb9b752504f7aa8245b85",
+      "checksum": "sha256:9a66011c2ec6d28018ea0ec3cbe055922eae1607ff0bda36a5e1cbf53a19f377",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-005",
@@ -128,7 +128,7 @@
         "linux"
       ],
       "severity": "critical",
-      "size": 1261,
+      "size": 1285,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-258"
@@ -232,7 +232,7 @@
     },
     "version-cmd/mac-001-sip-disabled.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:fdbf7269aba389217acaa4bd7bc37412e1dcc89d9e981ba56ec57726f43e1737",
+      "checksum": "sha256:7d0ab5a38eff0d56f9a5bd31640521e9d8e2db7e5c8fe7b11622ec0d1983aa7e",
       "created": "2025-01-25T12:00:00Z",
       "detection_type": "version-cmd",
       "id": "MAC-001",
@@ -240,14 +240,14 @@
         "darwin"
       ],
       "severity": "critical",
-      "size": 1170,
+      "size": 1179,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "SIRIUS-MAC-SIP"
     },
     "version-cmd/mac-002-gatekeeper-disabled.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:7fc2a0f77900d3cc97e8de20ad4c8b7b0f3489fc32657a0ff378a8f8f1a2df42",
+      "checksum": "sha256:8c5a1a0c0336bfeb173e23b9e5194a4f227141d83496c2f2e8c7e9b7cec229dc",
       "created": "2025-01-25T12:00:00Z",
       "detection_type": "version-cmd",
       "id": "MAC-002",
@@ -255,14 +255,14 @@
         "darwin"
       ],
       "severity": "high",
-      "size": 1184,
+      "size": 1194,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CVE-2022-42821"
     },
     "version-cmd/mac-003-filevault-disabled.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:f8cc56d576fc5bc5e046fe2b8f7a5e0af9e074777658fd75a38cd18cb688c674",
+      "checksum": "sha256:a20ef3f890ce6ef95f909f7e859052b676a07580b5dbab855b475d9ad1c935f7",
       "created": "2025-01-25T12:00:00Z",
       "detection_type": "version-cmd",
       "id": "MAC-003",
@@ -270,7 +270,7 @@
         "darwin"
       ],
       "severity": "high",
-      "size": 1160,
+      "size": 1169,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-311"
@@ -324,7 +324,7 @@
     },
     "version-cmd/perm-003-sshd-config-readable.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:2c63c59ce73ac27da69cac37d2131289030bf2cb969cf9a60e3bd9f8b180ee2e",
+      "checksum": "sha256:37bd663daac1917595160907797ba935fbe64c93221c1c954dc3dec16f983c20",
       "created": "2025-01-25T14:00:00Z",
       "detection_type": "version-cmd",
       "id": "PERM-003",
@@ -333,9 +333,9 @@
         "linux"
       ],
       "severity": "medium",
-      "size": 1153,
-      "updated": "2026-12-24T00:00:00Z",
-      "version": "1.1.0",
+      "size": 1081,
+      "updated": "2025-01-25T14:00:00Z",
+      "version": "1.0.0",
       "vulnerability_id": "CWE-732"
     },
     "version-cmd/perm-004-sudoers-writable.yaml": {

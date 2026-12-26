@@ -2,7 +2,7 @@ id: PERM-003
 info:
   name: SSH Server Config World-Readable
   vulnerability_id: CWE-732
-  version: "1.1.0"
+  version: "1.0.0"
   author: "Sirius Team"
   severity: medium
   description: "Detects when the SSH server configuration file (/etc/ssh/sshd_config) is world-readable. While not directly exploitable, it may reveal security settings to unprivileged users."
@@ -35,4 +35,3 @@ detection:
             "stat -f '%Sp' /etc/ssh/sshd_config 2>/dev/null || stat -c '%A' /etc/ssh/sshd_config 2>/dev/null",
           ]
         regex: "r.{6}r"
-        clean_regex: "(?m)^-[r-][w-][xsS-][r-][w-][xsS-]-[w-][xtT-]@?$"

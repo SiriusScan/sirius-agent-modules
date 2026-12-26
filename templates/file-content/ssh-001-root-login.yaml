@@ -31,5 +31,5 @@ detection:
       config:
         path: "/etc/ssh/sshd_config"
         regex: "(?i)^[\\s=\"]*PermitRootLogin[\\s=\"']+(yes|without-password|prohibit-password)"
-        clean_regex: "(?i)^\\s*PermitRootLogin(\\s+|\\s*=\\s*)(no|\"no\")\\s*(\\s#.*)?$"
-        clean_before: "(?i)^[\\s=\"]*(Match|PermitRootLogin[\\s=\"']+[^\\s=\"'n])"
+        clean_regex: '(?i)^[ \t]*PermitRootLogin([ \t]+|[ \t]*=[ \t]*)no([ \t]+#.*)?[ \t]*$'
+        clean_unless: '(?i)^[ \t]*(include|match)|["''\\\x00\r]|^[ \t]*PermitRootLogin[ \t=]+[^ \t=n]'

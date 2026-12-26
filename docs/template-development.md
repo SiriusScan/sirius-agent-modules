@@ -68,8 +68,13 @@ config:
 - `file_content` tries both patterns line by line. The optional `clean_before`
   limits `clean_regex` to the lines above its first match. Use it for sections
   that apply only to some users, and for other values that win if they come first.
-  The SSH templates stop at `Match` and at an earlier setting that is not a safe one.
-- `version_cmd` tries `clean_regex` on the whole standard output, so `^` and `$`
+  `clean_unless` vetoes a clean result if it matches anywhere in the file.
+  SSH-001, SSH-002 and SSH-005 require an explicit `no` in a simple main
+  configuration. `Include`, `Match`, quoting or escapes can change what sshd
+  reads. Such files need manual review. This includes quotes in comments.
+  These checks describe the file on disk; they cannot verify a daemon reload.
+- `version_cmd` requires an absolute executable path for a clean result. It
+  tries `clean_regex` on the whole standard output, so `^` and `$`
   mean its start and end. Add `(?m)` only if other output is expected. The
   command must exit with `exit_code` (0 if not set) and print nothing to standard
   error.
@@ -79,6 +84,8 @@ These templates have no `clean_regex`, so their findings stay open:
 
 | Template | Reason |
 | --- | --- |
+| `SSH-003`, `SSH-004` | An algorithm list can be quoted, overridden or modified; a second list cannot prove which one applies |
+| `PERM-003` | A mode string alone cannot rule out access through an ACL |
 | `CRED-001`, `CRED-002`, `PERM-001`, `PERM-002`, `PERM-004` | The command prints nothing both when all is well and when it could not look |
 | `CRED-003` | Another entry or file can still hold credentials, and no line says that none does |
 | `NGINX-001`, `DOCKER-001` | They detect installed software, and there is no safe value to find |

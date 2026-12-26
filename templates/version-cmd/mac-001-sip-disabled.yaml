@@ -28,6 +28,6 @@ detection:
         - darwin
       weight: 1.0
       config:
-        command: ["csrutil", "status"]
+        command: ["/usr/bin/csrutil", "status"]
         regex: "System Integrity Protection status: disabled"
         clean_regex: "^System Integrity Protection status: enabled\\.\\s*$"
