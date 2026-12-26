@@ -55,7 +55,7 @@
     },
     "file-content/ssh-001-root-login.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:20ef88a428f65ef6b721e4d0beebb43057f5774573f577535b0a6476b443fb49",
+      "checksum": "sha256:db59cc8dce8c6975378294ea98eb25b59378f8aa7f72c611a759e7fb6dec4452",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-001",
@@ -64,14 +64,14 @@
         "linux"
       ],
       "severity": "high",
-      "size": 1292,
+      "size": 1294,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-250"
     },
     "file-content/ssh-002-password-auth.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:83c3c6e2d4d52ea103646705031d843c214e67a9f1cb3ad4735b98852a288868",
+      "checksum": "sha256:744d4285d8f0773c8a771539c4695286135d072d280e413c54abcda5884349ea",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-002",
@@ -80,7 +80,7 @@
         "linux"
       ],
       "severity": "medium",
-      "size": 1298,
+      "size": 1300,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-287"
@@ -119,7 +119,7 @@
     },
     "file-content/ssh-005-empty-passwords.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:9a66011c2ec6d28018ea0ec3cbe055922eae1607ff0bda36a5e1cbf53a19f377",
+      "checksum": "sha256:8bf221f3566c006e64ad0955764c5273337f42bd884ad389eae59b6f42a0caf4",
       "created": "2025-01-25T10:00:00Z",
       "detection_type": "file-content",
       "id": "SSH-005",
@@ -128,7 +128,7 @@
         "linux"
       ],
       "severity": "critical",
-      "size": 1285,
+      "size": 1287,
       "updated": "2026-12-24T00:00:00Z",
       "version": "1.1.0",
       "vulnerability_id": "CWE-258"
