@@ -184,7 +184,7 @@
     },
     "version-cmd/cred-001-git-credentials.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:b389c3e581a94a11c334261ed740cae660c7a4ee0f8122e844b7b0ddef1d928b",
+      "checksum": "sha256:3d96ce63873ed2053b4152666c7761ee1a0ae2990024b35ceaca303348f6a8f0",
       "created": "2025-01-25T14:00:00Z",
       "detection_type": "version-cmd",
       "id": "CRED-001",
@@ -193,14 +193,14 @@
         "linux"
       ],
       "severity": "high",
-      "size": 1343,
-      "updated": "2025-01-25T14:00:00Z",
-      "version": "1.0.0",
+      "size": 1613,
+      "updated": "2026-12-26T00:00:00Z",
+      "version": "1.0.1",
       "vulnerability_id": "CWE-256"
     },
     "version-cmd/cred-002-aws-credentials.yaml": {
       "author": "Sirius Team",
-      "checksum": "sha256:cd4d1668024101075e89fa1307228ed4ff7c24fedad9dffedfd352f0750fae91",
+      "checksum": "sha256:9d367d2b1222911e445dad08478c1acbfe326ca56bf1ce487ee1123664319368",
       "created": "2025-01-25T14:00:00Z",
       "detection_type": "version-cmd",
       "id": "CRED-002",
@@ -209,9 +209,9 @@
         "linux"
       ],
       "severity": "high",
-      "size": 1296,
-      "updated": "2025-01-25T14:00:00Z",
-      "version": "1.0.0",
+      "size": 1884,
+      "updated": "2026-12-26T00:00:00Z",
+      "version": "1.0.1",
       "vulnerability_id": "CWE-732"
     },
     "version-cmd/docker.yaml": {

@@ -86,7 +86,8 @@ These templates have no `clean_regex`, so their findings stay open:
 | --- | --- |
 | `SSH-003`, `SSH-004` | An algorithm list can be quoted, overridden or modified; a second list cannot prove which one applies |
 | `PERM-003` | A mode string alone cannot rule out access through an ACL |
-| `CRED-001`, `CRED-002`, `PERM-001`, `PERM-002`, `PERM-004` | The command prints nothing both when all is well and when it could not look |
+| `CRED-001`, `CRED-002` | Absence or private permissions can finish successfully, but neither check states a safe result. Inspection errors block coverage. |
+| `PERM-001`, `PERM-002`, `PERM-004` | The command prints nothing both when all is well and when it could not look |
 | `CRED-003` | Another entry or file can still hold credentials, and no line says that none does |
 | `NGINX-001`, `DOCKER-001` | They detect installed software, and there is no safe value to find |
 | `SUPPLY-AXIOS-10604` | It prints nothing when it finds nothing, also when folders could not be read |
