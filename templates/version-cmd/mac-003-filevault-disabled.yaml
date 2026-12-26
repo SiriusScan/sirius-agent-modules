@@ -2,7 +2,7 @@ id: MAC-003
 info:
   name: FileVault Disk Encryption Disabled
   vulnerability_id: CWE-311
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: high
   description: "Detects macOS systems without FileVault disk encryption enabled. FileVault encrypts the entire system disk, protecting data at rest from unauthorized access if the device is lost or stolen."
@@ -29,5 +29,6 @@ detection:
         - darwin
       weight: 1.0
       config:
-        command: ["fdesetup", "status"]
+        command: ["/usr/bin/fdesetup", "status"]
         regex: "FileVault is Off"
+        clean_regex: "^FileVault is On\\.\\s*$"

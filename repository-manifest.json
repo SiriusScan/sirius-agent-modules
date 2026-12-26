@@ -9,8 +9,8 @@
     "templates": {
       "manifest": "templates/manifest.json",
       "path": "templates/",
-      "updated": "2026-04-01T20:00:00Z",
-      "version": "2.5.0"
+      "updated": "2026-12-24T00:00:00Z",
+      "version": "2.6.0"
     }
   },
   "description": "Sirius vulnerability detection templates and scripts",

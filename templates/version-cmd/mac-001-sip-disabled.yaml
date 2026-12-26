@@ -2,7 +2,7 @@ id: MAC-001
 info:
   name: System Integrity Protection (SIP) Disabled
   vulnerability_id: SIRIUS-MAC-SIP
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Sirius Team"
   severity: critical
   description: "Detects macOS systems with System Integrity Protection (SIP) disabled. SIP is a critical security feature that protects system files and processes from modification, even by root users."
@@ -28,5 +28,6 @@ detection:
         - darwin
       weight: 1.0
       config:
-        command: ["csrutil", "status"]
+        command: ["/usr/bin/csrutil", "status"]
         regex: "System Integrity Protection status: disabled"
+        clean_regex: "^System Integrity Protection status: enabled\\.\\s*$"
